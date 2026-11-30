@@ -1,15 +1,9 @@
 {
   "id": "./",
-  "name": "MyCoinKeeper — тест PWA",
+  "name": "MyCoinKeeper",
   "short_name": "MyCoinKeeper",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "lang": "ru",
-  "theme_color": "#102b26",
-  "background_color": "#edf3ef",
-  "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
-  ]
+  "lang": "ru"
 }

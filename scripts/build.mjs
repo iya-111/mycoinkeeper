@@ -4,9 +4,6 @@ import { fileURLToPath } from "node:url";
 
 const output = fileURLToPath(new URL("../dist", import.meta.url));
 const sqlite = fileURLToPath(new URL("../node_modules/@sqlite.org/sqlite-wasm/dist/", import.meta.url));
-const release = process.env.APP_RELEASE ?? "3";
-if (!/^[\w.-]{1,32}$/.test(release)) throw new Error("Некорректный номер сборки в APP_RELEASE.");
-
 await rm(output, { recursive: true, force: true });
 await cp("public", output, { recursive: true });
 await cp(".build", output, { recursive: true });
@@ -16,9 +13,6 @@ await cp(sqlite, output + "/sqlite", {
     || path === sqlite || /\.(?:m?js|wasm)$/.test(path),
 });
 for (const path of ["sqlite/index.mjs", "sqlite/sqlite3.wasm"]) await readFile(output + "/" + path);
-
-const application = await readFile(output + "/app.js", "utf8");
-await writeFile(output + "/app.js", application.replace("__APP_VERSION__", release));
 
 const assets = (await readdir(output, { recursive: true, withFileTypes: true }))
   .filter((entry) => entry.isFile())
