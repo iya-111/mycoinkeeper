@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b26">
+  <title>MyCoinKeeper</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>MyCoinKeeper</h1>
+      <p>Проверка офлайн-работы на iPhone. Используй тестовые суммы.</p>
+    </header>
+    <section class="summary" aria-labelledby="total-label">
+      <h2 id="total-label">Всего тестовых расходов</h2>
+      <p id="total">—</p>
+      <p id="database" role="status">Открываем SQLite…</p>
+    </section>
+    <section aria-labelledby="expense-label">
+      <h2 id="expense-label">Добавить расход</h2>
+      <form id="expense-form" novalidate>
+        <label for="amount">Сумма в рублях</label>
+        <div class="actions">
+          <input id="amount" inputmode="decimal" placeholder="850,00" maxlength="10" disabled>
+          <button id="save" disabled>Записать</button>
+        </div>
+      </form>
+      <p id="operation" role="status"></p>
+      <h2>Последние записи</h2>
+      <p id="empty" hidden>Расходов пока нет.</p>
+      <ol id="expenses"></ol>
+    </section>
+    <section aria-labelledby="release-label">
+      <h2 id="release-label">Сборка <span id="version"></span></h2>
+      <p id="mode"></p>
+      <p id="offline" role="status">Подготавливаем офлайн-режим…</p>
+      <div class="actions">
+        <button id="check" type="button" disabled>Проверить обновление</button>
+        <button id="apply" type="button" hidden>Установить обновление</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

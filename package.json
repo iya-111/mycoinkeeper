@@ -1,0 +1,14 @@
+{
+  "name": "mycoinkeeper-pwa-test",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc && node scripts/build.mjs",
+    "test": "npm run build && node --test --test-isolation=none tests/*.test.mjs"
+  },
+  "dependencies": { "@sqlite.org/sqlite-wasm": "3.54.1-build1" },
+  "devDependencies": { "typescript": "5.9.3" }
+}
